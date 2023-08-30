@@ -32,7 +32,7 @@ public class ElasticsearchTests : IClassFixture<ElasticsearchTestFixture>
 		await apmAgent.Tracer.CaptureTransaction("Test", "Foo", IndexDataAsync);
 
 		payloadSender.Spans.Should().HaveCount(1);
-		payloadSender.FirstSpan.Name.Should().Be("Elasticsearch: PUT /{index}/_doc/{id}");
+		payloadSender.FirstSpan!.Name.Should().Be("Elasticsearch: PUT /{index}/_doc/{id}");
 		payloadSender.FirstSpan.Outcome.Should().Be(Outcome.Success);
 		payloadSender.FirstSpan.Type = ApiConstants.TypeDb;
 		payloadSender.FirstSpan.Subtype = ApiConstants.SubtypeElasticsearch;
@@ -57,7 +57,7 @@ public class ElasticsearchTests : IClassFixture<ElasticsearchTestFixture>
 		await apmAgent.Tracer.CaptureTransaction("Test", "Foo", GetDocumentAsync);
 
 		payloadSender.Spans.Should().HaveCount(1);
-		payloadSender.FirstSpan.Name.Should().Be("Elasticsearch: GET /{index}/_doc/{id}");
+		payloadSender.FirstSpan!.Name.Should().Be("Elasticsearch: GET /{index}/_doc/{id}");
 		payloadSender.FirstSpan.Outcome.Should().Be(Outcome.Success);
 		payloadSender.FirstSpan.Type = ApiConstants.TypeDb;
 		payloadSender.FirstSpan.Subtype = ApiConstants.SubtypeElasticsearch;
@@ -81,7 +81,7 @@ public class ElasticsearchTests : IClassFixture<ElasticsearchTestFixture>
 		await apmAgent.Tracer.CaptureTransaction("Test", "Foo", SearchDocumentAsync);
 
 		payloadSender.Spans.Should().HaveCount(1);
-		payloadSender.FirstSpan.Name.Should().Be("Elasticsearch: POST /{index}/_search");
+		payloadSender.FirstSpan!.Name.Should().Be("Elasticsearch: POST /{index}/_search");
 		payloadSender.FirstSpan.Outcome.Should().Be(Outcome.Success);
 		payloadSender.FirstSpan.Type = ApiConstants.TypeDb;
 		payloadSender.FirstSpan.Subtype = ApiConstants.SubtypeElasticsearch;
@@ -115,7 +115,7 @@ public class ElasticsearchTests : IClassFixture<ElasticsearchTestFixture>
 
 		payloadSender.Spans.Should().HaveCount(1);
 
-		var updateSpan = payloadSender.FirstSpan;
+		var updateSpan = payloadSender.FirstSpan!;
 
 		updateSpan.Should().NotBeNull();
 		updateSpan.Type = ApiConstants.TypeDb;
@@ -142,7 +142,7 @@ public class ElasticsearchTests : IClassFixture<ElasticsearchTestFixture>
 		await apmAgent.Tracer.CaptureTransaction("Test", "Foo", DeleteDocumentAsync);
 
 		payloadSender.Spans.Should().HaveCount(1);
-		payloadSender.FirstSpan.Name.Should().Be("Elasticsearch: DELETE /{index}/_doc/{id}");
+		payloadSender.FirstSpan!.Name.Should().Be("Elasticsearch: DELETE /{index}/_doc/{id}");
 		payloadSender.FirstSpan.Outcome.Should().Be(Outcome.Success);
 		payloadSender.FirstSpan.Type = ApiConstants.TypeDb;
 		payloadSender.FirstSpan.Subtype = ApiConstants.SubtypeElasticsearch;
